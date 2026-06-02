@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>赵凯牛逼</title>
+  <style>
+    :root {
+      --red: #c7192f;
+      --gold: #f5c84b;
+      --ink: #171311;
+      --paper: #fff8eb;
+      --jade: #197a63;
+      --blue: #244f8f;
+      --white: #fffdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      letter-spacing: 0;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(12, 9, 7, 0.88), rgba(12, 9, 7, 0.42) 52%, rgba(12, 9, 7, 0.74)),
+        url("assets/zhaokai-hero.png") center / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 26%;
+      background: linear-gradient(0deg, var(--paper), rgba(255, 248, 235, 0));
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      padding: 48px 0 96px;
+    }
+
+    .seal {
+      width: fit-content;
+      border: 1px solid rgba(245, 200, 75, 0.72);
+      color: var(--gold);
+      padding: 8px 12px;
+      font-size: 15px;
+      font-weight: 700;
+      background: rgba(23, 19, 17, 0.48);
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      max-width: 820px;
+      font-size: clamp(54px, 12vw, 132px);
+      line-height: 0.92;
+      font-weight: 900;
+      text-wrap: balance;
+      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(20px, 3.5vw, 34px);
+      line-height: 1.36;
+      font-weight: 700;
+      color: #fff2bf;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 0;
+      color: var(--ink);
+      background: var(--gold);
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .button.secondary {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(8px);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-title {
+      margin: 0 0 28px;
+      font-size: clamp(30px, 5vw, 54px);
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 42px;
+      align-items: start;
+    }
+
+    .quote {
+      margin: 0;
+      padding-left: 22px;
+      border-left: 6px solid var(--red);
+      font-size: clamp(24px, 4vw, 44px);
+      line-height: 1.18;
+      font-weight: 900;
+    }
+
+    .copy {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #44362d;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 210px;
+      padding: 24px;
+      border-radius: 8px;
+      background: var(--white);
+      border: 1px solid rgba(23, 19, 17, 0.12);
+      box-shadow: 0 18px 42px rgba(67, 38, 22, 0.08);
+    }
+
+    .card b {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 24px;
+      color: var(--red);
+    }
+
+    .card p {
+      margin: 0;
+      color: #4b4036;
+      line-height: 1.7;
+    }
+
+    .ribbon {
+      background: var(--ink);
+      color: var(--white);
+      overflow: hidden;
+      padding: 28px 0;
+      white-space: nowrap;
+    }
+
+    .track {
+      display: inline-flex;
+      gap: 28px;
+      min-width: 200%;
+      animation: scroll 24s linear infinite;
+      font-size: clamp(24px, 4vw, 44px);
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 22px;
+      border-top: 5px solid var(--gold);
+      background: #ffffff;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1;
+      color: var(--blue);
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 10px;
+      color: #53463d;
+      font-weight: 700;
+    }
+
+    .finale {
+      background: linear-gradient(135deg, var(--red), #7b111d);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .finale h2 {
+      margin: 0 auto 18px;
+      max-width: 860px;
+      font-size: clamp(38px, 8vw, 86px);
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .finale p {
+      margin: 0 auto;
+      max-width: 760px;
+      font-size: clamp(18px, 3vw, 28px);
+      line-height: 1.5;
+      color: #ffe9ad;
+      font-weight: 700;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        min-height: 88vh;
+      }
+
+      .intro,
+      .grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .card {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="seal">今日主角 · 赵凯</div>
+      <h1>赵凯，牛逼！</h1>
+      <p class="lead">一出场就自带高光，一开口就稳住全场，一认真就让事情开始变得靠谱。</p>
+      <div class="actions">
+        <a class="button" href="#praise">查看夸夸证书</a>
+        <a class="button secondary" href="#finale">直接进入巅峰时刻</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="praise">
+      <div class="wrap intro">
+        <h2 class="quote">赵凯不是普通优秀，是那种让人想站起来鼓掌的优秀。</h2>
+        <p class="copy">他有一种很稀有的气质：该稳的时候稳得住，该冲的时候冲得上，该有想法的时候又能拿出让人眼前一亮的东西。说赵凯牛逼，不是客套，是对事实的朴素描述。</p>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-label="赞美弹幕">
+      <div class="track">
+        <span>赵凯靠谱</span><span>赵凯闪耀</span><span>赵凯有排面</span><span>赵凯值得掌声</span>
+        <span>赵凯靠谱</span><span>赵凯闪耀</span><span>赵凯有排面</span><span>赵凯值得掌声</span>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2 class="section-title">赵凯的高光理由</h2>
+        <div class="grid">
+          <article class="card">
+            <b>稳</b>
+            <p>遇事不慌，心里有数。别人还在找方向，赵凯已经把节奏拿住了。</p>
+          </article>
+          <article class="card">
+            <b>强</b>
+            <p>不是浮在表面的强，是能把事情做成、做漂亮、做得让人放心的强。</p>
+          </article>
+          <article class="card">
+            <b>帅</b>
+            <p>这里说的不只是外表，是整个人带着一种干净利落的气场，精神！</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="section-title">官方夸夸数据</h2>
+        <div class="stats">
+          <div class="stat"><strong>100%</strong><span>值得信任指数</span></div>
+          <div class="stat"><strong>∞</strong><span>潜力上限</span></div>
+          <div class="stat"><strong>MAX</strong><span>气场等级</span></div>
+          <div class="stat"><strong>TOP</strong><span>今日排面</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale" id="finale">
+      <div class="wrap">
+        <h2>赵凯，永远可以相信。</h2>
+        <p>愿所有掌声都不吝啬，所有好运都偏爱赵凯。今天这个网页只负责一件事：把“赵凯牛逼”写得明明白白。</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
